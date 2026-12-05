@@ -41,7 +41,10 @@ def main():
     sd.wait()
 
     mono = x[:, args.keep]
-    peak = float(np.max(np.abs(mono)))
+    # Ignore the first second (input settling surge) and the DC offset
+    # when judging the level, so the number reflects the actual ticks.
+    settled = mono[int(1.0 * args.rate):]
+    peak = float(np.max(np.abs(settled - np.mean(settled))))
     wavfile.write(args.out, args.rate, mono)
     print(f"Saved {args.out}  (peak level {peak:.3f})")
     if peak < 0.01:

@@ -13,6 +13,10 @@ import sys
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.io import wavfile
+from scipy.signal import butter, sosfiltfilt
+
+SKIP_S = 1.0         # seconds to drop at the start
+HIGHPASS_HZ = 300    # cut hum and rumble below this frequency
 
 
 def main():
@@ -24,6 +28,15 @@ def main():
     x = x.astype(np.float64)
     if x.ndim > 1:
         x = x[:, 0]
+
+    # Skip the first second: the input settles after recording starts,
+    # and that surge would hide everything else on the plot.
+    x = x[int(SKIP_S * fs):]
+    # Remove the DC offset and low-frequency rumble so faint ticks show up.
+    x = x - np.mean(x)
+    sos = butter(4, HIGHPASS_HZ, btype="highpass", fs=fs, output="sos")
+    x = sosfiltfilt(sos, x)
+    print(f"Peak after cleanup: {np.max(np.abs(x)):.4f}   noise level (median): {np.median(np.abs(x)):.5f}")
     t = np.arange(len(x)) / fs
 
     first = t < 2.0
@@ -33,7 +46,7 @@ def main():
 
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 6))
     a1.plot(t[first], x[first], linewidth=0.5)
-    a1.set_title("First 2 seconds: expect about 12 bursts")
+    a1.set_title("2 seconds after settling (filtered): expect about 12 bursts")
     a1.set_xlabel("time (s)")
     a2.plot((t[lo:hi] - t[loudest]) * 1000, x[lo:hi], linewidth=0.7)
     a2.set_title("Zoom on one burst: look for 2 to 3 separate clicks")
