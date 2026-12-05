@@ -1,0 +1,61 @@
+# DIY Timegrapher
+
+A GPS-disciplined timegrapher I'm designing and building to measure and regulate the mechanical watches I assemble (Miyota 8215 movements).
+
+It listens to a watch through a piezo sensor and reports:
+
+- **Rate**: seconds gained or lost per day
+- **Beat error**: how uneven the tick and tock are, in ms
+- **Amplitude**: how far the balance wheel swings, in degrees
+
+**Status:** Phase 1A, first recordings (started December 2026)
+
+## Signal chain
+
+```
+piezo sensor -> analog preamp -> audio codec -> microcontroller DSP -> display
+                                                     ^
+                                    GPS pulse-per-second (clock correction)
+```
+
+## Roadmap
+
+- [ ] **Phase 1A**: record clean ticks with a piezo and USB sound card
+- [ ] **Phase 1B**: Python analysis (rate, beat error, amplitude), validated against a commercial timegrapher
+- [ ] **Phase 2A**: two-stage analog preamp (MCP6022)
+- [ ] **Phase 2B**: real-time processing on a Teensy 4.1
+- [ ] **Phase 2C**: GPS-disciplined timing
+- [ ] **Phase 2D**: OLED display, custom PCB, 3D-printed clamp
+- [ ] **Regulation**: before and after data across my watch collection
+- [ ] **Phase 3 (stretch)**: beat detection on an FPGA in Verilog
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `python/` | Recording and analysis scripts (Phase 1) |
+| `firmware/` | Teensy code (Phase 2) |
+| `hardware/kicad/` | Preamp and PCB schematics and layouts |
+| `hardware/cad/` | Watch clamp and enclosure models |
+| `data/` | Recordings and the measurement log |
+| `notebook/` | Dated engineering notebook entries |
+
+## Getting started (Phase 1)
+
+```bash
+cd python
+pip install -r requirements.txt
+python record.py --list-devices          # find your sound card's number
+python record.py --device 2 --seconds 60 --out ../data/raw/2026-12-05_lilac_dialup.wav
+python plot_recording.py ../data/raw/2026-12-05_lilac_dialup.wav
+```
+
+## Hardware (Phase 1)
+
+- 27 mm piezo disc mounted on a pad, brass face up
+- 3.5 mm TS screw-terminal plug (red to +, black to -)
+- Cubilux CB5 USB sound card (mic input; the signal arrives on the left channel)
+
+## License
+
+MIT, see `LICENSE`.
