@@ -9,6 +9,7 @@ left channel, so by default this keeps channel 0 only.
 """
 
 import argparse
+import os
 
 import numpy as np
 import sounddevice as sd
@@ -45,6 +46,9 @@ def main():
     # when judging the level, so the number reflects the actual ticks.
     settled = mono[int(1.0 * args.rate):]
     peak = float(np.max(np.abs(settled - np.mean(settled))))
+    out_dir = os.path.dirname(args.out)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)  # create data/raw etc. if missing
     wavfile.write(args.out, args.rate, mono)
     print(f"Saved {args.out}  (peak level {peak:.3f})")
     if peak < 0.01:
