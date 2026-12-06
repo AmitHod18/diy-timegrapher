@@ -8,7 +8,7 @@ It listens to a watch through a piezo sensor and reports:
 - **Beat error**: how uneven the tick and tock are, in ms
 - **Amplitude**: how far the balance wheel swings, in degrees
 
-**Status:** Phase 1A, first recordings (started December 2026)
+**Status:** Phase 1A complete; building the Phase 2A preamp next (started December 2026)
 
 ## Signal chain
 
@@ -20,7 +20,7 @@ piezo sensor -> analog preamp -> audio codec -> microcontroller DSP -> display
 
 ## Roadmap
 
-- [ ] **Phase 1A**: record clean ticks with a piezo and USB sound card
+- [x] **Phase 1A**: record clean ticks with a piezo and USB sound card (done Dec 6, 2026)
 - [ ] **Phase 1B**: Python analysis (rate, beat error, amplitude), validated against a commercial timegrapher
 - [ ] **Phase 2A**: two-stage analog preamp (MCP6022)
 - [ ] **Phase 2B**: real-time processing on a Teensy 4.1
