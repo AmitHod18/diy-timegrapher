@@ -8,7 +8,7 @@ It listens to a watch through a piezo sensor and reports:
 - **Beat error**: how uneven the tick and tock are, in ms
 - **Amplitude**: how far the balance wheel swings, in degrees
 
-**Status:** Phase 1A complete; building the Phase 2A preamp next (started December 2026)
+**Status:** Phase 1A complete. Now working on Phase 1B (analysis code) and Phase 2A (preamp) in parallel (started December 2026)
 
 ## Signal chain
 
