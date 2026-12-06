@@ -1,3 +1,3 @@
 date,file,watch,position,wind,setup,rate_s_day,beat_error_ms,amplitude_deg,reference_rate_s_day,reference_beat_error_ms,reference_amplitude_deg,notes
 2026-12-05,raw/2026-12-05_mywatch_windows.wav,mywatch,caseback down,,"piezo on coaster, Cubilux MIC (device 1, MME), Windows",,,,,,,"First visible ticks: 12 bursts in 2 s; peak 0.001, cleanup peak 0.0004, median noise 0.00003"
-2026-12-06,raw/2026-12-06_watch2_windows.wav,watch2,caseback down,,"piezo on coaster, Cubilux MIC (device 1, MME), Windows",,,,,,,"Second watch: 12 clear bursts in 2 s, ticks about 3-4x above the noise; completes Phase 1A"
+2026-12-06,raw/2026-12-06_watch2_windows.wav,green Sub-style,caseback down,,"piezo on coaster, Cubilux MIC (device 1, MME), Windows",,,,,,,"Second watch: 12 clear bursts in 2 s, ticks about 3-4x above the noise; completes Phase 1A"
