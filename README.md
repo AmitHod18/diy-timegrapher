@@ -54,7 +54,7 @@ python plot_recording.py ../data/raw/2026-12-05_lilac_dialup.wav
 
 - 27 mm piezo disc mounted on a pad, brass face up
 - 3.5 mm TS screw-terminal plug (red to +, black to -)
-- Cubilux CB5 USB sound card (mic input; the signal arrives on the left channel)
+- Cubilux CB5 USB sound card (Phase 1: mic input; with the Phase 2A preamp: line input, device 22 on Windows. The signal arrives on the left channel)
 
 ## License
 
