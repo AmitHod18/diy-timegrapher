@@ -58,7 +58,19 @@ The chip sits across the center gap in rows 9–12, notch toward the power modul
 | Supply bypass | 100 nF | Filters supply noise right at the chip | | |
 | Output capacitor | 10 µF | Blocks the 1.65 V DC so only the signal reaches the sound card | | |
 
-The τ ≈ 0.2 s matches the tap test in Entry #4: after each hard tap the output went quiet for about 0.3 s while the piezo's charge drained through the 10 MΩ.
+## Calculated vs. measured
+
+| Quantity | Calculated | Measured | How it compares |
+|---|---|---|---|
+| Stage 2 gain | 7.8× | Tick peak 0.00028 (stage 1) → 0.0028 (stages 1 + 2), about 10× (Entry #4) | Same order. The two recordings were made separately with the watch repositioned, so this is a rough check, not a controlled measurement |
+| Total gain | 7.8² ≈ 61× (35.7 dB) | Not measured directly | Would need the piezo's voltage at the input, or a known test signal |
+| Input time constant τ | 10 MΩ × 20 nF ≈ 0.2 s | After each hard tap, the output stayed quiet for about 0.3 s (Entry #4) | Consistent. A hard tap drives the chip to its limit, so the quiet time is τ plus the time to recover from clipping, and C_piezo is an estimate |
+| Input cutoff with 2.2 kΩ instead of 10 MΩ | 1 / (2π × 2.2 kΩ × 20 nF) ≈ 3.6 kHz, inside the tick range, so ticks should shrink | Tick peak 2.3× smaller than with 10 MΩ (Entry #4) | Agrees with the prediction |
+| VREF | 1.65 V | Not measured (no multimeter yet) | |
+| Feedback filter cutoff | about 71 kHz | Can't be seen | Above the 24 kHz the sound card records |
+| Input cutoff with 10 MΩ | about 0.8 Hz | Not measured | Far below the 300 Hz the analysis filters out |
+
+The derivations behind the calculated values are in notebook Entry #5.
 
 **Bandwidth check:** the MCP6002's gain-bandwidth product is 1 MHz, so each stage at 7.8× reaches about 1 MHz / 7.8 ≈ 128 kHz, well above the audio range.
 
