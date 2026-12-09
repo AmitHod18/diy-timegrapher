@@ -1,4 +1,8 @@
+<p align="center"><img src="assets/hod-logo.png" alt="Hod Horology Lab logo" width="140"></p>
+
 # DIY Timegrapher
+
+*A Hod Horology Lab project*
 
 A GPS-disciplined timegrapher I'm designing and building to measure and regulate the mechanical watches I assemble (Miyota 8215 movements).
 
