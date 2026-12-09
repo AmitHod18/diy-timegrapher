@@ -22,7 +22,7 @@ piezo sensor -> analog preamp -> audio codec -> microcontroller DSP -> display
 
 - [x] **Phase 1A**: record clean ticks with a piezo and USB sound card (done Dec 6, 2026)
 - [ ] **Phase 1B**: Python analysis (rate, beat error, amplitude), validated against a commercial timegrapher
-- [x] **Phase 2A**: two-stage analog preamp (MCP6002, about 61x), working on the breadboard (done Dec 7, 2026)
+- [x] **Phase 2A**: two-stage analog preamp (MCP6002, about 61x), working on the breadboard (done Dec 7, 2026; see [`hardware/preamp.md`](hardware/preamp.md))
 - [ ] **Phase 2B**: real-time processing on a Teensy 4.1
 - [ ] **Phase 2C**: GPS-disciplined timing
 - [ ] **Phase 2D**: OLED display, custom PCB, 3D-printed clamp
@@ -35,6 +35,7 @@ piezo sensor -> analog preamp -> audio codec -> microcontroller DSP -> display
 |---|---|
 | `python/` | Recording and analysis scripts (Phase 1) |
 | `firmware/` | Teensy code (Phase 2) |
+| `hardware/preamp.md` | Preamp circuit, part values and the formulas behind them |
 | `hardware/kicad/` | Preamp and PCB schematics and layouts |
 | `hardware/cad/` | Watch clamp and enclosure models |
 | `data/` | Recordings and the measurement log |

@@ -1,5 +1,6 @@
 # Hardware
 
+- [`preamp.md`](preamp.md): the breadboard preamp's circuit, part values and formulas (Phase 2A)
 - `kicad/`: preamp schematic (Phase 2A), then the full carrier PCB (Phase 2D)
 - `cad/`: watch clamp and enclosure models (Phase 2D), exported as STEP and STL
 
