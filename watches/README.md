@@ -1,6 +1,6 @@
 # Watches I've Built
 
-Eleven mechanical watches built since October 2025, assembled by hand from aftermarket parts (movement, dial, hands, case, bracelet). The styles are homages to classic designs; none carry brand logos.
+Eleven mechanical watches built since October 2025, assembled by hand from aftermarket parts (movement, dial, hands, case, bracelet). The styles are homages to classic designs, built from aftermarket parts; they are my own builds, not the brands' watches.
 
 These watches are why the timegrapher exists: I wanted to measure how well each one actually keeps time.
 
@@ -24,11 +24,11 @@ All movements run at 21,600 bph (6 ticks per second) with about 41 to 42 hours o
 
 | | | |
 |:---:|:---:|:---:|
-| <img src="images/04_gold-white-day-date.jpg" width="240"><br>**#4** Gold and white day-date | <img src="images/05_tiffany-nautilus.jpg" width="240"><br>**#5** Tiffany Nautilus-style (on the timegrapher sensor) | <img src="images/07_starbucks-submariner.jpg" width="240"><br>**#7** "Starbucks" submariner |
-| <img src="images/08_blue-dial-oyster-flex.jpg" width="240"><br>**#8** Blue dial, Oyster Flex | <img src="images/09_blue-black-oyster-perpetual.jpg" width="200"><br>**#9** Blue-black oyster perpetual | <img src="images/10_light-blue-royal-oak.jpg" width="200"><br>**#10** Light blue royal oak-style |
-| <img src="images/11_chocolate-submariner.jpg" width="200"><br>**#11** Chocolate submariner | | |
+| <img src="images/03_rose-gold-day-date.jpg" width="240"><br>**#3** Rose gold day-date | <img src="images/04_gold-white-day-date.jpg" width="240"><br>**#4** Gold and white day-date | <img src="images/05_tiffany-nautilus.jpg" width="240"><br>**#5** Tiffany Nautilus-style |
+| <img src="images/06_purple-oyster-perpetual.jpg" width="200"><br>**#6** Purple oyster perpetual | <img src="images/07_starbucks-submariner.jpg" width="240"><br>**#7** "Starbucks" submariner | <img src="images/08_blue-dial-oyster-flex.jpg" width="240"><br>**#8** Blue dial, Oyster Flex |
+| <img src="images/09_blue-black-oyster-perpetual.jpg" width="200"><br>**#9** Blue-black oyster perpetual | <img src="images/10_light-blue-royal-oak.jpg" width="200"><br>**#10** Light blue royal oak-style | <img src="images/11_chocolate-submariner.jpg" width="200"><br>**#11** Chocolate submariner |
 
-Photos of #1, #2, #3 and #6 coming soon.
+Photos of #1 and #2 coming soon.
 
 ## What went wrong, and what I learned
 
