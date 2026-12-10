@@ -4,7 +4,7 @@
 
 *A Hod Horology Lab project*
 
-A GPS-disciplined timegrapher I'm designing and building to measure and regulate the mechanical watches I assemble (Miyota 8215 movements).
+A GPS-disciplined timegrapher I'm designing and building to measure and regulate the mechanical watches I assemble (Miyota 8215 movements). **[See the 11 watches I've built →](watches/)**
 
 It listens to a watch through a piezo sensor and reports:
 
@@ -44,6 +44,7 @@ piezo sensor -> analog preamp -> audio codec -> microcontroller DSP -> display
 | `hardware/cad/` | Watch clamp and enclosure models |
 | `data/` | Recordings and the measurement log |
 | `notebook/` | Dated engineering notebook entries |
+| `watches/` | Gallery and build notes for the watches I've built |
 
 ## Getting started (Phase 1)
 
