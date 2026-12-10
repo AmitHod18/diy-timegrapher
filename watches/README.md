@@ -26,11 +26,10 @@ All movements run at 21,600 bph (6 ticks per second) with about 41 to 42 hours o
 
 | | | |
 |:---:|:---:|:---:|
+| <img src="images/01_skeleton.jpg" width="240"><br>**#1** Skeleton (anniversary display) | <img src="images/02_gmt-batgirl.jpg" width="240"><br>**#2** GMT "Batgirl" | |
 | <img src="images/03_rose-gold-day-date.jpg" width="240"><br>**#3** Rose gold day-date | <img src="images/04_gold-white-day-date.jpg" width="240"><br>**#4** Gold and white day-date | <img src="images/05_tiffany-nautilus.jpg" width="240"><br>**#5** Tiffany Nautilus-style |
 | <img src="images/06_purple-oyster-perpetual.jpg" width="200"><br>**#6** Purple oyster perpetual | <img src="images/07_starbucks-submariner.jpg" width="240"><br>**#7** "Starbucks" submariner | <img src="images/08_blue-dial-oyster-flex.jpg" width="240"><br>**#8** Blue dial, Oyster Flex |
 | <img src="images/09_blue-black-oyster-perpetual.jpg" width="200"><br>**#9** Blue-black oyster perpetual | <img src="images/10_light-blue-royal-oak.jpg" width="200"><br>**#10** Light blue royal oak-style | <img src="images/11_chocolate-submariner.jpg" width="200"><br>**#11** Chocolate submariner |
-
-Photos of #1 and #2 coming soon.
 
 ## What went wrong, and what I learned
 
