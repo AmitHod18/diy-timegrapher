@@ -18,7 +18,7 @@ These watches are why the timegrapher exists: I wanted to measure how well each 
 | 10 | Nov 2026 | Light blue royal oak-style | Miyota 8215 | None | 42 mm | Royal oak (silver) | 2 hr |
 | 11 | Nov 2026 | Chocolate submariner (two-tone) | Miyota 8215 | None | 40 mm | Oyster (rose gold and silver) | 1 hr |
 
-Builds #1, #2 and #5 use Seiko NH-series movements, so some dials carry the Seiko name, which is standard in the Seiko-mod hobby. The rest use Miyota (Citizen) movements.
+Builds #1, #2 and #5 use Seiko NH-series movements; the rest use Miyota (Citizen) movements. Some aftermarket dials carry the Seiko name, as is common in the Seiko-mod hobby: on #5 it matches the Seiko movement, while #3 pairs a Seiko-branded dial with a Miyota 8285.
 
 All movements run at 21,600 bph (6 ticks per second) with about 41 to 42 hours of power reserve.
 
