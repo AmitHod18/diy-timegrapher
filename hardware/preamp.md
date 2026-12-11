@@ -6,7 +6,7 @@ A two-stage, non-inverting amplifier built from one MCP6002 (two op-amps in one 
 
 ![Two-stage preamp schematic](images/preamp_schematic.png)
 
-([SVG version](images/preamp_schematic.svg). Part labels match the Multisim file in [`sim/`](sim/preamp_two_stage.ms14).)
+([SVG version](images/preamp_schematic.svg). Part labels match the Multisim file in [`sim/preamp_two_stage_clean.ms14`](sim/preamp_two_stage_clean.ms14).)
 
 Plain-text version, with the breadboard pins:
 
