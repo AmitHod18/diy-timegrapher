@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hod-logo.png" alt="Hod Horology Lab logo" width="140"></p>
+<p align="center"><img src="assets/hod-logo.png" alt="Hod Horology Lab logo" width="220"></p>
 
 # DIY Timegrapher
 
