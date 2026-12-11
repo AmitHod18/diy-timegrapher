@@ -4,6 +4,12 @@ A two-stage, non-inverting amplifier built from one MCP6002 (two op-amps in one 
 
 ## Circuit
 
+![Two-stage preamp schematic](images/preamp_schematic.png)
+
+([SVG version](images/preamp_schematic.svg). Part labels match the Multisim file in [`sim/`](sim/preamp_two_stage.ms14).)
+
+Plain-text version, with the breadboard pins:
+
 ```
                  3.3 V
                    |
@@ -58,17 +64,20 @@ The chip sits across the center gap in rows 9–12, notch toward the power modul
 | Supply bypass | 100 nF | Filters supply noise right at the chip | | |
 | Output capacitor | 10 µF | Blocks the 1.65 V DC so only the signal reaches the sound card | | |
 
-## Calculated vs. measured
+## Calculated vs. simulated vs. measured
 
-| Quantity | Calculated | Measured | How it compares |
-|---|---|---|---|
-| Stage 2 gain | 7.8× | Tick peak 0.00028 (stage 1) → 0.0028 (stages 1 + 2), about 10× (Entry #4) | Same order. The two recordings were made separately with the watch repositioned, so this is a rough check, not a controlled measurement |
-| Total gain | 7.8² ≈ 61× (35.7 dB) | Not measured directly | Would need the piezo's voltage at the input, or a known test signal |
-| Input time constant τ | 10 MΩ × 20 nF ≈ 0.2 s | After each hard tap, the output stayed quiet for about 0.3 s (Entry #4) | Consistent. A hard tap drives the chip to its limit, so the quiet time is τ plus the time to recover from clipping, and C_piezo is an estimate |
-| Input cutoff with 2.2 kΩ instead of 10 MΩ | 1 / (2π × 2.2 kΩ × 20 nF) ≈ 3.6 kHz, inside the tick range, so ticks should shrink | Tick peak 2.3× smaller than with 10 MΩ (Entry #4) | Agrees with the prediction |
-| VREF | 1.65 V | Not measured (no multimeter yet) | |
-| Feedback filter cutoff | about 71 kHz | Can't be seen | Above the 24 kHz the sound card records |
-| Input cutoff with 10 MΩ | about 0.8 Hz | Not measured | Far below the 300 Hz the analysis filters out |
+Simulated values are from NI Multisim 14.1 with the MCP6002 model, a 1 mV, 5 kHz test signal and the piezo modeled as a 20 nF capacitor (notebook Entry #6). They were read off the graph, so they're approximate.
+
+| Quantity | Calculated | Simulated | Measured | How it compares |
+|---|---|---|---|---|
+| Stage 1 gain | 7.8× | about 7.5× | Not measured on its own | Simulation agrees |
+| Stage 2 gain | 7.8× | about 8× (±7.5 mV in, ±60 mV out) | Tick peak 0.00028 (stage 1) → 0.0028 (stages 1 + 2), about 10× (Entry #4) | Same order. The two recordings were made separately with the watch repositioned, so the measurement is a rough check, not a controlled measurement |
+| Total gain | 7.8² ≈ 61× (35.7 dB) | about 60× | Not measured directly | Simulation agrees. Measuring it would need the piezo's voltage at the input, or a known test signal |
+| VREF | 1.65 V | **about 1.32 V** | Not measured (no multimeter yet) | **Disagrees.** The op-amp's offset, multiplied by stage 1's gain, pushes about 6 µA through the 1 kΩ resistors and out of VREF's 50 kΩ source. See "Possible improvements" |
+| Input time constant τ | 10 MΩ × 20 nF ≈ 0.2 s | Not simulated | After each hard tap, the output stayed quiet for about 0.3 s (Entry #4) | Consistent. A hard tap drives the chip to its limit, so the quiet time is τ plus the time to recover from clipping, and C_piezo is an estimate |
+| Input cutoff with 2.2 kΩ instead of 10 MΩ | 1 / (2π × 2.2 kΩ × 20 nF) ≈ 3.6 kHz, inside the tick range, so ticks should shrink | Not simulated | Tick peak 2.3× smaller than with 10 MΩ (Entry #4) | Agrees with the prediction |
+| Feedback filter cutoff | about 71 kHz | Not simulated (AC sweep needs a DC solution, which didn't converge) | Can't be seen | Above the 24 kHz the sound card records |
+| Input cutoff with 10 MΩ | about 0.8 Hz | Not simulated | Not measured | Far below the 300 Hz the analysis filters out |
 
 The derivations behind the calculated values are in notebook Entry #5.
 
@@ -93,6 +102,6 @@ The chip's own noise is well below the signal; most of the remaining noise comes
 
 ## Possible improvements
 
-- **Put a capacitor in series with each 1 kΩ** (for example 10 µF, corner about 16 Hz). Right now the 1 kΩ resistors connect straight to VREF, so the chip's small DC offset is multiplied by the gain, and a little DC current flows into VREF. With a series capacitor, each stage has a DC gain of 1 and the same 7.8× for the signal.
+- **Put a capacitor in series with each 1 kΩ** (for example 10 µF, corner about 16 Hz). Right now the 1 kΩ resistors connect straight to VREF, so the chip's small DC offset is multiplied by the gain, and a little DC current flows into VREF. The simulation shows how much this matters: VREF sagged from 1.65 V to about 1.32 V (Entry #6). With a series capacitor, each stage has a DC gain of 1 and the same 7.8× for the signal.
 - **Hardware band-pass filtering** to keep only the frequencies where ticks live (the build guide's full Phase 2A goal).
 - **A quieter op-amp** such as the MCP6022, though the stage 2 capacitor test shows the chip isn't the main noise source.
