@@ -77,7 +77,9 @@ Simulated values are from NI Multisim 14.1 with the MCP6002 model, a 1 mV, 5 kHz
 | Stage 1 gain | 7.8× | about 7.5× | Not measured on its own | Simulation agrees |
 | Stage 2 gain | 7.8× | about 8× (±7.5 mV in, ±60 mV out) | Tick peak 0.00028 (stage 1) → 0.0028 (stages 1 + 2), about 10× (Entry #4) | Same order. The two recordings were made separately with the watch repositioned, so the measurement is a rough check, not a controlled measurement |
 | Total gain | 7.8² ≈ 61× (35.7 dB) | about 60× | Not measured directly | Simulation agrees. Measuring it would need the piezo's voltage at the input, or a known test signal |
-| VREF | 1.65 V | Without DC-block caps: about 1.32 V. With them: **1.6459 V** (transient), 1.65000 V (DC operating point) | Not measured (no multimeter yet) | **Fixed in simulation.** Without the caps, the op-amp's offset times stage 1's gain pushed about 6 µA out of VREF's 50 kΩ source. The caps block that current (Entry #7) |
+| VREF | 1.65 V | Without DC-block caps: about 1.32 V. With them: **1.6459 V** (transient), 1.65000 V (DC operating point) | **1.657–1.663 V** (with DC-block caps, Entry #9) | **Agrees.** Half of the measured 3.306 V supply is 1.653 V; the few-mV difference is resistor tolerance and meter accuracy. Without the caps, the op-amp's offset times stage 1's gain would push about 6 µA out of VREF's 50 kΩ source (Entry #6); the caps block that current (Entries #7 and #8) |
+| Supply | 3.3 V | 3.3 V | **3.306 V** (Entry #9) | Agrees |
+| Op-amp outputs at rest | VREF plus each op-amp's offset (DC gain 1 with the caps) | out1 = 1.64929 V, 0.71 mV below VREF (DC operating point) | Pin 1: **1.670 V**, pin 7: **1.667 V** (Entry #9) | Agrees: both within about 10 mV of VREF, inside the MCP6002's offset and the meter's accuracy |
 | Midband gain (1 kHz) | 35.7 dB (61×) | 35.67 dB (about 60.8×), AC sweep | Ticks ÷ noise unchanged after adding the caps (8.1 before and after, Entry #8) | Agrees |
 | Bandwidth (−3 dB) | about 20–30 Hz to about 45 kHz | **24.3 Hz to 29.7 kHz** | Can't be seen | The high end is lower than the 330 pF alone predicts, because the op-amp's own speed limit (about 128 kHz per stage) adds to it. Still above the 24 kHz the sound card records |
 | Input time constant τ | 10 MΩ × 20 nF ≈ 0.2 s | Not simulated | After each hard tap, the output stayed quiet for about 0.3 s (Entry #4) | Consistent. A hard tap drives the chip to its limit, so the quiet time is τ plus the time to recover from clipping, and C_piezo is an estimate |
@@ -107,7 +109,7 @@ The chip's own noise is well below the signal; most of the remaining noise comes
 
 ## Possible improvements
 
-- **Done (Dec 12): a 10 µF capacitor in series with each 1 kΩ.** The simulation showed VREF sagging to about 1.32 V without them (Entry #6); with them it's 1.65 V (Entry #7). Added to the breadboard in Entry #8; still to confirm on the real board with a multimeter.
+- **Done (Dec 12): a 10 µF capacitor in series with each 1 kΩ.** The simulation showed VREF sagging to about 1.32 V without them (Entry #6); with them it's 1.65 V (Entry #7). Added to the breadboard in Entry #8 and confirmed with a multimeter in Entry #9: VREF measures 1.66 V.
 
 - **Hardware band-pass filtering** to keep only the frequencies where ticks live (the build guide's full Phase 2A goal).
 - **A quieter op-amp** such as the MCP6022, though the stage 2 capacitor test shows the chip isn't the main noise source.
