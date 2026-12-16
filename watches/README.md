@@ -1,6 +1,6 @@
 # Watches I've Built
 
-Eleven mechanical watches built since October 2025, assembled by hand from aftermarket parts (movement, dial, hands, case, bracelet). The styles are homages to classic designs, built from aftermarket parts; they are my own builds, not the brands' watches.
+Thirteen mechanical watches built since October 2025, assembled by hand from aftermarket parts (movement, dial, hands, case, bracelet). The styles are homages to classic designs, built from aftermarket parts; they are my own builds, not the brands' watches.
 
 These watches are why the timegrapher exists: I wanted to measure how well each one actually keeps time.
 
@@ -17,6 +17,8 @@ These watches are why the timegrapher exists: I wanted to measure how well each 
 | 9 | Nov 2026 | Blue-black oyster perpetual | Miyota 8215 | None | 36 mm | Oyster (silver) | 1 hr 15 min |
 | 10 | Nov 2026 | Light blue royal oak-style | Miyota 8215 | None | 42 mm | Royal oak (silver) | 2 hr |
 | 11 | Nov 2026 | Chocolate submariner (two-tone) | Miyota 8215 | None | 40 mm | Oyster (rose gold and silver) | 1 hr |
+| 12 | Dec 2026 | Gold case, brown leather | Miyota 8215 | None | 36 mm | Leather (brown) | 1 hr 15 min |
+| 13 | Dec 2026 | Silver case, blue leather | Miyota 8215 | None | 36 mm | Leather (blue) | 1 hr |
 
 Builds #1, #2 and #5 use Seiko NH-series movements; the rest use Miyota (Citizen) movements. Some aftermarket dials carry the Seiko name, as is common in the Seiko-mod hobby: on #5 it matches the Seiko movement, while #3 pairs a Seiko-branded dial with a Miyota 8285.
 
@@ -30,6 +32,7 @@ All movements run at 21,600 bph (6 ticks per second) with about 41 to 42 hours o
 | <img src="images/03_rose-gold-day-date.jpg" width="240"><br>**#3** Rose gold day-date | <img src="images/04_gold-white-day-date.jpg" width="240"><br>**#4** Gold and white day-date | <img src="images/05_tiffany-nautilus.jpg" width="240"><br>**#5** Tiffany Nautilus-style |
 | <img src="images/06_purple-oyster-perpetual.jpg" width="200"><br>**#6** Purple oyster perpetual | <img src="images/07_starbucks-submariner.jpg" width="240"><br>**#7** "Starbucks" submariner | <img src="images/08_blue-dial-oyster-flex.jpg" width="240"><br>**#8** Blue dial, Oyster Flex |
 | <img src="images/09_blue-black-oyster-perpetual.jpg" width="200"><br>**#9** Blue-black oyster perpetual | <img src="images/10_light-blue-royal-oak.jpg" width="200"><br>**#10** Light blue royal oak-style | <img src="images/11_chocolate-submariner.jpg" width="200"><br>**#11** Chocolate submariner |
+| <img src="images/12_gold-case-brown-leather.jpg" width="200"><br>**#12** Gold case, brown leather | <img src="images/13_silver-case-blue-leather.jpg" width="200"><br>**#13** Silver case, blue leather | |
 
 ## What went wrong, and what I learned
 
@@ -46,6 +49,8 @@ Every build taught me something. In my own words:
 - **#9 Blue-black oyster perpetual:** I found dust inside after finishing, so I opened it back up and cleaned it fully. *Be more careful about dust.*
 - **#10 Light blue royal oak:** Without a case fitter, the dial ended up slightly off center. *Bigger cases mean a bigger chance the dial won't fit.*
 - **#11 Chocolate submariner:** The seconds hand kept seizing after a few seconds, so I left it off rather than risk the rest of the watch.
+- **#12 Gold case, brown leather:** The hands kept hitting each other, which stopped the watch from running properly. I reopened the watch twice to reposition them. *Check hands are straight before putting it in the case!*
+- **#13 Silver case, blue leather:** The stem acted strangely: whenever it was pulled out, the balance wheel stopped, so I couldn't tell whether the seconds hand was seated in its hole. I put the hands on with the stem pushed in, which I don't normally do. *If the balance wheel stops spinning while the stem is out, just keep it in.*
 
 ## Movements compared
 
