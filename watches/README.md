@@ -4,6 +4,8 @@ Thirteen mechanical watches built since October 2025, assembled by hand from aft
 
 These watches are why the timegrapher exists: I wanted to measure how well each one actually keeps time.
 
+I track every build in a spreadsheet: [`watch-build-log.xlsx`](watch-build-log.xlsx). It has three tabs: the build log (date, movement, hand shaft sizes, case, strap, build time), detailed build notes (what went wrong, how I fixed it, what I'd do differently), and a movement comparison. Thirteen builds so far add up to about 18 hours of build time.
+
 | # | Built | Watch | Movement | Complications | Case | Bracelet / strap | Build time |
 |---|---|---|---|---|---|---|---|
 | 1 | Oct 2025 | Skeleton (anniversary display) | Seiko NH70 | None (static) | 40 mm | Silver oyster | 3 hr |
