@@ -64,7 +64,7 @@ python plot_recording.py ../data/raw/2026-12-05_lilac_dialup.wav
 
 ## How I used AI
 
-I used Claude (an AI assistant) throughout this project as a tutor and helper: planning, troubleshooting, explaining concepts, starter code, some of the measurements and analysis, and drafting and editing the notebook entries. I built the hardware, made the recordings, and wrote the Goal and What I Learned sections myself. Some entries say more about where it helped.
+I used Claude (an AI assistant) throughout this project as a tutor and helper: planning, troubleshooting, explaining concepts, starter code, some of the measurements and analysis, and drafting and editing the notebook entries. I built the hardware, made the recordings, and wrote the content of entries myself. Some entries say more about where it helped.
 
 ## License
 
