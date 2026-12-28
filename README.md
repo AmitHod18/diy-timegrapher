@@ -4,7 +4,7 @@
 
 *A Hod Horology Lab project*
 
-A GPS-disciplined timegrapher I'm designing and building to measure and regulate the mechanical watches I assemble (Miyota 8215 movements). **[See the 11 watches I've built →](watches/)**
+A GPS-disciplined timegrapher I'm designing and building to measure and regulate the mechanical watches I assemble (Miyota 8215 movements). **[See the 13 watches I've built →](watches/)**
 
 It listens to a watch through a piezo sensor and reports:
 
@@ -61,6 +61,10 @@ python plot_recording.py ../data/raw/2026-12-05_lilac_dialup.wav
 - 27 mm piezo disc mounted on a pad, brass face up
 - 3.5 mm TS screw-terminal plug (red to +, black to -)
 - Cubilux CB5 USB sound card (Phase 1: mic input; with the Phase 2A preamp: line input, device 22 on Windows. The signal arrives on the left channel)
+
+## How I used AI
+
+I used Claude (an AI assistant) throughout this project as a tutor and helper: planning, troubleshooting, explaining concepts, starter code, some of the measurements and analysis, and drafting and editing the notebook entries. I built the hardware, made the recordings, and wrote the content of entries myself. Some entries say more about where it helped.
 
 ## License
 
