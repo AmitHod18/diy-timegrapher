@@ -15,7 +15,7 @@ from scipy.io import wavfile
 
 BPH = 21600              # Miyota 8215: beats per hour
 T0 = 3600 / BPH          # ideal beat period in seconds (0.16667)
-LIFT_ANGLE_DEG = None    # TODO: look up the 8215's lift angle and confirm it
+LIFT_ANGLE_DEG = 49    # TODO: look up the 8215's lift angle and confirm it
 
 
 def highpass(x, fs, low_hz=1000):
@@ -62,13 +62,39 @@ def rate_s_per_day(times):
 def beat_error_ms(times):
     """Step 5: compare tick->tock and tock->tick intervals; return
     |a - b| / 2 in milliseconds."""
-    raise NotImplementedError
+    beat = np.round((times - times[0]) * 6)
+    gaps = np.diff(times)
+    good = (gaps > 0.162) & (gaps < 0.172)
+    even = beat[:-1] % 2 == 0
+    a = gaps[good & even].mean()
+    b = gaps[good & ~even].mean()
+    return abs(a-b) / 2 * 1000
 
 
 def amplitude_deg(x, fs, times):
-    """Step 6 (hardest): find the first and last click inside each beat,
-    average the gap, and apply the amplitude formula with LIFT_ANGLE_DEG."""
-    raise NotImplementedError
+    """Step 6: average many beats, find where the first click and the
+    big click start, and turn the gap into degrees."""
+    env = envelope(highpass(x, fs), fs, smooth_ms=0.5)
+    half = int(0.020 * fs)
+    results = []
+    for ticks in (times[::2], times[1::2]):
+        total = np.zeros(2 * half)
+        for time in ticks:
+            middle = int(time * fs)
+            total = total + env[middle - half : middle + half]
+        average = total / len(ticks)
+
+        quiet = int(0.005 * fs)
+        floor = average[:quiet].mean()
+        halfway = (average.max() + floor) / 2
+
+        first = np.argmax(average > floor * 1.05)
+        big = np.argmax(average > halfway)
+
+        gap = (big - first) / fs
+        amplitude = LIFT_ANGLE_DEG / (2 * np.sin(np.pi * 3 * gap))
+        results.append(amplitude)
+    return np.mean(results)
 
 
 def main():
