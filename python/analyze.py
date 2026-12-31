@@ -9,7 +9,7 @@ Usage, once it works:
 """
 
 import sys
-
+from scipy.signal import butter, sosfiltfilt, find_peaks
 import numpy as np
 from scipy.io import wavfile
 
@@ -18,28 +18,45 @@ T0 = 3600 / BPH          # ideal beat period in seconds (0.16667)
 LIFT_ANGLE_DEG = None    # TODO: look up the 8215's lift angle and confirm it
 
 
-def bandpass(x, fs, low_hz=1000, high_hz=10000):
+def highpass(x, fs, low_hz=1000):
     """Step 1: remove hum and handling noise.
     Check the spectrum first (scipy.signal.welch) and pick the corners."""
-    raise NotImplementedError
+    sos = butter(4, low_hz, btype="highpass", fs=fs, output="sos")
+    y = sosfiltfilt(sos, x)
+    return y
 
 
-def envelope(x, fs, smooth_ms=0.5):
+def envelope(x, fs, smooth_ms=2):
     """Step 2: turn each burst into a smooth bump (magnitude of the
     analytic signal, then a short moving average)."""
-    raise NotImplementedError
+    window = int(smooth_ms / 1000 * fs)
+    kernel = np.ones(window) / window
+    size = abs(x)
+    envelope = np.convolve(size, kernel, mode="same")
+    return envelope
 
 
 def beat_times(env, fs):
     """Step 3: return one time (in seconds) per beat, using threshold
     onset rather than peak, with a ~120 ms minimum spacing."""
-    raise NotImplementedError
+    min_gap = int(0.12 * fs)
+    peaks, info = find_peaks(env, distance=min_gap)
+    times = peaks / fs
+    end = len(env) / fs
+    return times[(times > 1) & (times < end - 1)]
 
 
 def rate_s_per_day(times):
     """Step 4: fit a line through beat number vs time; the slope is the
     real period T. Return 86400 * (T0 - T) / T0."""
-    raise NotImplementedError
+    beat = np.round((times - times[0]) * 6)
+    T, start = np.polyfit(beat, times, 1)
+    for i in range(5):
+    	line = T * beat + start
+    	error = times - line
+    	keep = abs(error) < .005
+    	T, start = np.polyfit(beat[keep], times[keep], 1)
+    return (T0 - T) / T * 86400
 
 
 def beat_error_ms(times):
@@ -63,7 +80,7 @@ def main():
     if x.ndim > 1:
         x = x[:, 0]
 
-    env = envelope(bandpass(x, fs), fs)
+    env = envelope(highpass(x, fs), fs)
     times = beat_times(env, fs)
     print(f"Beats found:  {len(times)}")
     print(f"Rate:         {rate_s_per_day(times):+.1f} s/day")
